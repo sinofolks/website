@@ -22,7 +22,7 @@ Authored for this website as functional vector geometry. Demo is explicitly mark
 Website demo. The original interactive diagram is no longer presented on the homepage.
 No stock photography, tracking pixels, or third-party embeds are included.
 
-public/assets/redraw-library-mcp-v1.mp4
+Historical asset (removed from the source tree): redraw-library-mcp-v1.mp4
 35-second Library + MCP walkthrough. Video stream comes from
 marketing/redraw-demo-15s/advanced/renders/redraw-library-mcp-web.mp4;
 original AAC soundtrack comes from redraw-library-mcp-35s.mp4 in that folder.
@@ -32,11 +32,11 @@ The external AI prompt is explicitly an example. No third-party AI chat UI is
 presented as built-in ReDraw functionality. This is the new advanced film;
 no assets or code from the older noncommercial onetake films are used.
 
-public/assets/redraw-library-mcp-v1.jpg
+Historical asset (removed from the source tree): redraw-library-mcp-v1.jpg
 Poster frame at 23.95 seconds from the advanced film, showing the actual native
 checkout diagram. Source: advanced/renders/redraw-library-mcp-poster.jpg.
 
-public/assets/redraw-library-mcp-v2.mp4
+Historical asset (removed from the source tree): redraw-library-mcp-v2.mp4
 Refreshed 35-second Library + MCP film. The Template Preview and MCP Server
 scenes now show the actual shared centered panels from the native app. The
 remaining demonstration and original soundtrack are retained. Source:
@@ -45,7 +45,7 @@ Native captures were taken with CUA from a separate capture test app identity;
 no native pixels were reconstructed or AI-edited. Capture fixtures do not ship.
 HyperFrames renderer was updated from 0.8.140 to 0.8.143.
 
-public/assets/redraw-library-mcp-v2.jpg
+Historical asset (removed from the source tree): redraw-library-mcp-v2.jpg
 Poster from the updated advanced film, showing the checkout architecture.
 Source: advanced/renders/redraw-library-mcp-poster-v2.jpg.
 
@@ -63,7 +63,9 @@ public/assets/redraw-library-mcp-v3.jpg
 Source: advanced/renders/redraw-library-mcp-poster-v3.jpg.
 Size: 94,818 bytes.
 SHA-256: baa23f6ab4e7e913e3a76f3dbf9fee36517a71a5ff3f798457f0759a5eb886bf
-Both homepages now reference v3. Older v1/v2 files remain as historical assets.
+Both homepages reference v3. Superseded v1/v2 files were removed from the source
+tree during repository cleanup on 2026-10-22. Their provenance remains above;
+the original files are recoverable from Git history.
 
 2026-10-18 Amber Cinema homepage refresh (approved option 1)
 

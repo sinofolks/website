@@ -6,6 +6,29 @@
 // See RELEASING.md for verification and publication steps.
 export const releases = [
   {
+    "version": "0.4.11",
+    "filename": "ReDraw-0.4.11-13-universal.dmg",
+    "github": {
+      "repository": "sinofolks/website",
+      "tag": "v0.4.11",
+      "assetID": 785410861,
+      "verified": true,
+      "published": true
+    },
+    "sha256": "f3a6f10fc67e022242ad9f49f91a1d4a9ee2081d7bd33fd92cbdd48770a34ee8",
+    "size": 40606388,
+    "notarized": true,
+    "stapled": true,
+    "testDistribution": false,
+    "sparkle": {
+      "build": "13",
+      "minimumSystemVersion": "14.0.0",
+      "edSignature": "/wP2V9kn0Uy+Vi588D+vQrSIDM7Xyth+xeDUyXeCbJ3S8Qa4DhRUqRnraQchb0uZ7rVHrjS0UUbwijg2uWm5CA==",
+      "publishedAt": "2026-11-24T02:35:56Z",
+      "releaseNotes": "ReDraw 0.4.11\n\nLicense security improvements. Saved activation records are checked against this Mac before access. An unmodified record copied from another Mac is reset without releasing the original device slot.\n\nExisting licenses migrate after an online check of their current activation, without consuming another activation slot. Connect to the internet for the first license check after updating. Interrupted activation and email verification retain their saved recovery information.\n\nStricter license-service response validation rejects unexpected destinations, malformed responses and oversized data. Activation requests are never automatically repeated after an uncertain result.\n\nThe existing MCP, Library and Animate lifetime license and three-activation limit are unchanged. Basic drawing, saving and static PNG/PDF export remain free.\n\nRequires macOS 14 or later. Includes Apple Silicon and Intel binaries."
+    }
+  },
+  {
     "version": "0.4.10",
     "filename": "ReDraw-0.4.10-12-universal.dmg",
     "github": {
