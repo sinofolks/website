@@ -25,7 +25,9 @@ Open the local URL printed by Wrangler at `/redraw/`. Generated output goes to `
 - Approved `/redraw/downloads/FILENAME` requests redirect to the corresponding published asset in `sinofolks/website`.
 - `src/release-manifest.mjs` is an explicit allowlist of verified production installers. Unknown paths, unverified assets, and test builds are not advertised.
 
-The manifest lists verified, notarized production installers. Free downloads and Sparkle update metadata are enabled; public license purchases remain closed until merchant verification and live purchase acceptance are complete. Publishing website source alone does not deploy it. See [RELEASING.md](RELEASING.md) for the release process.
+Public website downloads and automatic updates are **temporarily paused as of 2026-12-02**. `src/site-config.mjs` keeps `distribution.status: 'test'` and retains the approved `releaseVersion: '0.4.11'`. Download routes return 404, the Sparkle feed is valid but has no releases, and website download/release-page links are hidden. GitHub release records and assets remain intact; installed apps and license services are unaffected.
+
+To resume distribution after authorization, change only `distribution.status` back to `'ready'`, keeping the approved version and manifest, then run `npm run deploy` and verify both localized pages, download redirects, and the populated Sparkle feed. Public license purchases remain closed until merchant verification and live purchase acceptance are complete. Publishing website source alone does not deploy it. See [RELEASING.md](RELEASING.md) for the release process.
 
 ## Deployment
 

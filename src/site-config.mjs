@@ -6,8 +6,9 @@ export const site = {
   supportEmail: 'sinofolks@gmail.com',
   operator: 'mafei',
   effectiveDate: '',
-  // A test build never creates public download or checkout links.
-  distribution: { status: 'ready', releaseVersion: '0.4.11' },
+  // Public downloads and updates paused on 2026-12-02. Restore 'ready' to resume.
+  // Keep the approved version and release assets intact while distribution is off.
+  distribution: { status: 'test', releaseVersion: '0.4.11' },
   checkout: { environment: 'test', productId: '', url: '', verified: false },
   // Set only after the operator, support channel, and operating practices are confirmed.
   privacyPolicyReady: false,

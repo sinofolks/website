@@ -8,9 +8,11 @@ export function homePage({ locale, content, release, checkoutURL, sitePath, href
   const download = () => `<a class="button primary" href="${downloadURL}">${icon(release ? 'download-simple' : 'arrow-right')}${release ? say('Download for Mac', '下载 Mac 版') : say('Explore ReDraw', '了解 ReDraw')}</a>`;
   const video = asset('redraw-library-mcp-v3.mp4');
   const watch = label => `<a class="watch-link" data-watch-demo href="${video}">${icon('play-circle')}<span>${label}</span></a>`;
-  if (release) c.faq.items[0].answer = say(
+  c.faq.items[0].answer = release ? say(
     'Yes. Download the signed, Apple-notarized DMG, open it, and drag ReDraw to Applications. The core canvas is free.',
-    '可以。下载经签名并通过 Apple 公证的 DMG，打开后将 ReDraw 拖入 Applications。基础画板免费。');
+    '可以。下载经签名并通过 Apple 公证的 DMG，打开后将 ReDraw 拖入 Applications。基础画板免费。') : say(
+    'Website downloads and automatic updates are temporarily paused. Installed copies and existing licenses continue to work.',
+    '官网下载安装与自动更新已暂时暂停。已安装的应用和现有许可证可继续使用。');
   c.faq.items[1].answer = say(
     'Draw, edit, save, and make static PNG/PDF exports. LaTeX, Mermaid, and your personal My Library are included. Bundled Library browsing is free. One optional license unlocks bundled insertion, MCP, and Animate preview, timing edits, and MP4/GIF export.',
     '绘制、编辑、保存与 PNG/PDF 静态导出免费，LaTeX、Mermaid 和个人 My Library 也包含在内。浏览内置 Library 免费。同一份可选许可证解锁内置素材插入、MCP，以及 Animate 预览、时间编辑和 MP4/GIF 导出。');
@@ -71,7 +73,7 @@ export function homePage({ locale, content, release, checkoutURL, sitePath, href
     <section class="pricing" id="pricing">
       <div class="section-intro"><p class="eyebrow">${say('Simple choices', '按需选择')}</p><h2>${e(c.pricing.title)}</h2><p>${e(c.pricing.intro)}</p></div>
       <div class="plans">${c.pricing.plans.map(p => `<article class="plan"><h3>${e(p.name)}</h3><div class="price">${e(p.price)}</div><p class="price-period">${e(p.period)}</p><p class="plan-description">${e(p.description)}</p><ul>${p.features.map(v => `<li>${icon('check')}<span>${e(v)}</span></li>`).join('')}</ul>${p.id === 'free' ? download() : checkoutURL ? `<a class="button primary" href="${e(checkoutURL)}" rel="noopener noreferrer">${say('Buy lifetime license', '购买买断许可证')}${icon('arrow-right')}</a>` : `<p class="purchase-status">${say('Public purchases are not open yet.', '公开购买尚未开放。')}</p>`}</article>`).join('')}</div>
-      <p class="pricing-note">${checkoutURL ? say('US$9.99, plus applicable taxes. The final total is shown at checkout.', '售价 9.99 美元，适用税额另计，最终金额以结账页为准。') : release ? say('Free download available now. Planned license price: US$9.99, plus applicable taxes.', '免费安装包现已可下载。许可证计划售价为 9.99 美元，适用税额另计。') : say('Public downloads and purchases are not open yet. Planned license price: US$9.99, plus applicable taxes.', '公开下载与购买尚未开放。许可证计划售价为 9.99 美元，适用税额另计。')}</p>
+      <p class="pricing-note">${checkoutURL ? say('US$9.99, plus applicable taxes. The final total is shown at checkout.', '售价 9.99 美元，适用税额另计，最终金额以结账页为准。') : release ? say('Free download available now. Planned license price: US$9.99, plus applicable taxes.', '免费安装包现已可下载。许可证计划售价为 9.99 美元，适用税额另计。') : say('Website downloads are temporarily paused. Public purchases are not open yet. Planned license price: US$9.99, plus applicable taxes.', '官网下载安装暂时暂停。公开购买尚未开放。许可证计划售价为 9.99 美元，适用税额另计。')}</p>
       <p class="pricing-note">${e(c.pricing.finePrint)} ${say('Connected clients may send canvas content to their AI provider.', '连接的客户端可能将画布内容发送给其 AI 服务商。')}</p>
     </section>
 

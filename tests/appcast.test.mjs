@@ -45,14 +45,22 @@ print(json.dumps({'tag':root.tag, 'version':root.get('version'), 'items':[
 `], { input: xml, encoding: 'utf8' }));
 }
 
-test('checked-in production configuration serves the approved release', async () => {
+test('checked-in distribution gate controls the feed and preserves the approved release', async () => {
   const response = await request(feedPath, {}, releases, site);
   assert.equal(response.status, 200);
-  const parsed = parseFeed(await response.text());
+  let parsed = parseFeed(await response.text());
   assert.equal(parsed.tag, 'rss');
   assert.equal(parsed.version, '2.0');
   const approved = releases.find(record => record.version === site.distribution.releaseVersion);
   assert.ok(approved?.github.verified && approved.github.published);
+  if (site.distribution.status === 'test') {
+    assert.deepEqual(parsed.items, []);
+    const resumed = await request(feedPath, {}, releases, {
+      ...site, distribution: { ...site.distribution, status: 'ready' },
+    });
+    assert.equal(resumed.status, 200);
+    parsed = parseFeed(await resumed.text());
+  }
   assert.equal(parsed.items[0].version, approved.version);
   assert.equal(parsed.items[0].build, approved.sparkle.build);
   assert.equal(parsed.items[0].enclosure.length, String(approved.size));

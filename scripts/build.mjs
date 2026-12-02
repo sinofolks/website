@@ -10,6 +10,7 @@ import { activeRelease, verifiedCheckout, distributionErrors } from '../src/dist
 const configErrors = distributionErrors(site, releases);
 if (configErrors.length) throw new Error(configErrors.join('\n'));
 const release = activeRelease(site, releases);
+const hasPublishedRelease = releases.some(record => record.github?.published && record.github?.verified && !record.testDistribution);
 const checkoutURL = release ? verifiedCheckout(site) : null;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -42,7 +43,7 @@ function shell(locale,page,body,title,description) {
   const heroLink=href(locale)+'#features';
   const cinema=page==='' && body.includes('cinema-hero');
   const navigation=cinema
-    ? `<a href="${heroLink}">${t(locale,'Features','功能')}</a><a href="https://github.com/sinofolks/website/releases">${t(locale,'What’s new','更新日志')}</a><a href="${href(locale,'support')}">${e(c.nav.support)}</a><a class="language" lang="${other==='zh'?'zh-CN':'en'}" href="${href(other,page)}" aria-label="${t(locale,'切换为中文','Switch to English')}">${e(c.nav.language)}</a><a class="button primary nav-download" href="${release?sitePath('downloads/'+release.filename):href(locale,'support')}">${release?t(locale,'Download for Mac','下载 Mac 版'):t(locale,'Explore ReDraw','了解 ReDraw')}</a>`
+    ? `<a href="${heroLink}">${t(locale,'Features','功能')}</a>${release?`<a href="https://github.com/sinofolks/website/releases">${t(locale,'What’s new','更新日志')}</a>`:''}<a href="${href(locale,'support')}">${e(c.nav.support)}</a><a class="language" lang="${other==='zh'?'zh-CN':'en'}" href="${href(other,page)}" aria-label="${t(locale,'切换为中文','Switch to English')}">${e(c.nav.language)}</a><a class="button primary nav-download" href="${release?sitePath('downloads/'+release.filename):href(locale,'support')}">${release?t(locale,'Download for Mac','下载 Mac 版'):t(locale,'Explore ReDraw','了解 ReDraw')}</a>`
     : `<a href="${heroLink}">${e(c.nav.features)}</a><a href="${href(locale)}#pricing">${e(c.nav.pricing)}</a><a href="${href(locale,'support')}">${e(c.nav.support)}</a><a class="language" lang="${other==='zh'?'zh-CN':'en'}" href="${href(other,page)}" aria-label="${t(locale,'切换为中文','Switch to English')}">${e(c.nav.language)}</a>`;
   return `<!doctype html>
 <html lang="${locale==='zh'?'zh-CN':'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)}</title><meta name="description" content="${e(description)}"><meta name="theme-color" content="${cinema?'#101112':'#f9f8f4'}"><link rel="canonical" href="${canonical}"><link rel="alternate" hreflang="en" href="${site.origin+href('en',page)}"><link rel="alternate" hreflang="zh-CN" href="${site.origin+href('zh',page)}"><link rel="alternate" hreflang="x-default" href="${site.origin+href('en',page)}"><meta property="og:type" content="website"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${site.origin}${sitePath('assets/redraw-icon.png')}"><meta name="twitter:card" content="summary"><link rel="icon" href="${sitePath('assets/redraw-icon.png')}" type="image/png"><link rel="preload" href="${sitePath('assets/fonts/Manrope-Variable.ttf')}" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="${sitePath('styles.css')}">${cinema?`<link rel="stylesheet" href="${sitePath('cinema.css')}">`:""}<script type="module" src="${sitePath('site.js')}"></script></head>
@@ -61,7 +62,7 @@ function home(locale) {
 
 function privacy(locale) {
   const c=content[locale], p=structuredClone(c.privacy);
-  if (release) {
+  if (hasPublishedRelease) {
     const purchase=p.sections.find(section=>section.id==='purchases');
     purchase.paragraphs[0]=checkoutURL
       ?purchase.paragraphs[0].replace('is being prepared to use','uses').replace('正准备使用','使用')
